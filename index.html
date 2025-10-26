@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tasks 0 & 1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #3498db;
+            margin-top: 30px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .code-box {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JavaScript Tasks 0 & 1</h1>
+        
+        <h2>Task 0: First Script</h2>
+        <p>This task demonstrates basic JavaScript output methods:</p>
+        <button onclick="showAlert()">Show Alert Message</button>
+        <p>Check the browser console to see the name and group output.</p>
+        
+        <div class="code-box">
+            // Task 0 Code:<br>
+            console.log("John Doe, Group A");<br>
+            alert("Hello, JavaScript World!");
+        </div>
+
+        <h2>Task 1: Variables & Operators</h2>
+        <p>This task demonstrates variables, data types, and operations:</p>
+        <button onclick="showVariables()">Show Variables in Console</button>
+        <button onclick="showOperations()">Show Operations in Console</button>
+        <button onclick="showConcatenation()">Show String Concatenation</button>
+        
+        <div class="code-box">
+            // Task 1 Code:<br>
+            let name = "John"; // string<br>
+            let age = 25; // number<br>
+            let sum = 10 + 5; // arithmetic<br>
+            let fullName = "John" + " " + "Doe"; // concatenation
+        </div>
+
+        <div class="nav-buttons">
+            <button disabled>Previous</button>
+            <button onclick="window.location.href='page2.html'">Next: Tasks 2, 3, 4</button>
+        </div>
+    </div>
+
+    <script>
+        // Task 0: First Script
+        console.log("John Doe, Group A");
+        
+        function showAlert() {
+            alert("Hello, JavaScript World!");
+        }
+
+        // Task 1: Variables & Operators
+        function showVariables() {
+            // Declare variables of different data types
+            let userName = "John";          // string
+            let userAge = 25;               // number
+            let isStudent = true;           // boolean
+            let height = 5.9;               // float number
+            
+            console.log("=== Variables ===");
+            console.log("String:", userName);
+            console.log("Number:", userAge);
+            console.log("Boolean:", isStudent);
+            console.log("Float:", height);
+        }
+        
+        function showOperations() {
+            // Perform arithmetic operations
+            let num1 = 10;
+            let num2 = 5;
+            let sum = num1 + num2;
+            let difference = num1 - num2;
+            let product = num1 * num2;
+            let quotient = num1 / num2;
+            let modulus = num1 % num2;
+            
+            console.log("=== Arithmetic Operations ===");
+            console.log("Sum:", num1 + " + " + num2 + " = " + sum);
+            console.log("Difference:", num1 + " - " + num2 + " = " + difference);
+            console.log("Product:", num1 + " * " + num2 + " = " + product);
+            console.log("Quotient:", num1 + " / " + num2 + " = " + quotient);
+            console.log("Modulus:", num1 + " % " + num2 + " = " + modulus);
+        }
+        
+        function showConcatenation() {
+            // Concatenate strings
+            let firstName = "John";
+            let lastName = "Doe";
+            let fullName = firstName + " " + lastName;
+            let greeting = "Hello, " + fullName + "! Welcome to JavaScript.";
+            
+            console.log("=== String Concatenation ===");
+            console.log("First Name:", firstName);
+            console.log("Last Name:", lastName);
+            console.log("Full Name:", fullName);
+            console.log("Greeting:", greeting);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tasks 5, 6 & 7</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #3498db;
+            margin-top: 30px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .demo-box {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+        #colorBox {
+            width: 200px;
+            height: 200px;
+            background-color: #ecf0f1;
+            border: 2px solid #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        #keyboardInput {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        #displayValue {
+            font-weight: bold;
+            color: #2c3e50;
+            min-height: 24px;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #ecf0f1;
+            border-radius: 3px;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        .success {
+            color: #2ecc71;
+            font-weight: bold;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JavaScript Tasks 5, 6 & 7</h1>
+        
+        <h2>Task 5: Mouse Events</h2>
+        <div class="demo-box">
+            <p>Hover your mouse over the box below to see color changes:</p>
+            <div id="colorBox">
+                Hover Over Me!
+            </div>
+        </div>
+
+        <h2>Task 6: Keyboard Events</h2>
+        <div class="demo-box">
+            <p>Type in the input field below to see real-time updates:</p>
+            <input type="text" id="keyboardInput" placeholder="Start typing here...">
+            <p>Current value: <span id="displayValue">(nothing yet)</span></p>
+            <p>Try these keys for special effects: Enter, Escape, Arrow keys</p>
+        </div>
+
+        <h2>Task 7: Form Validation</h2>
+        <div class="demo-box">
+            <form id="userForm">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name">
+                    <div id="nameError" class="error">Please enter your name</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email">
+                    <div id="emailError" class="error">Please enter a valid email address</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password">
+                    <div id="passwordError" class="error">Password must be at least 6 characters</div>
+                </div>
+                
+                <button type="submit">Submit Form</button>
+            </form>
+            <div id="successMessage" class="success">Form submitted successfully!</div>
+        </div>
+
+        <div class="nav-buttons">
+            <button onclick="window.location.href='page2.html'">Previous: Tasks 2, 3, 4</button>
+            <button disabled>Next</button>
+        </div>
+    </div>
+
+    <script>
+        // Task 5: Mouse Events
+        const colorBox = document.getElementById("colorBox");
+        const originalColor = colorBox.style.backgroundColor;
+        
+        colorBox.addEventListener("mouseover", function() {
+            this.style.backgroundColor = "#e74c3c";
+            this.style.transform = "scale(1.1)";
+            this.textContent = "Mouse is over!";
+        });
+        
+        colorBox.addEventListener("mouseout", function() {
+            this.style.backgroundColor = "#ecf0f1";
+            this.style.transform = "scale(1)";
+            this.textContent = "Hover Over Me!";
+        });
+        
+        colorBox.addEventListener("mousedown", function() {
+            this.style.backgroundColor = "#2ecc71";
+            this.textContent = "Mouse down!";
+        });
+        
+        colorBox.addEventListener("mouseup", function() {
+            this.style.backgroundColor = "#e74c3c";
+            this.textContent = "Mouse up!";
+        });
+
+        // Task 6: Keyboard Events
+        const keyboardInput = document.getElementById("keyboardInput");
+        const displayValue = document.getElementById("displayValue");
+        
+        keyboardInput.addEventListener("keyup", function(event) {
+            displayValue.textContent = this.value || "(nothing yet)";
+            
+            // Special key effects
+            if (event.key === "Enter") {
+                displayValue.style.color = "#2ecc71";
+                displayValue.textContent = "ENTER pressed: " + this.value;
+            } else if (event.key === "Escape") {
+                this.value = "";
+                displayValue.textContent = "(cleared)";
+                displayValue.style.color = "#e74c3c";
+            } else if (event.key.startsWith("Arrow")) {
+                displayValue.style.color = "#3498db";
+            } else {
+                displayValue.style.color = "#2c3e50";
+            }
+        });
+        
+        keyboardInput.addEventListener("keydown", function() {
+            displayValue.style.fontWeight = "bold";
+        });
+        
+        keyboardInput.addEventListener("keyup", function() {
+            setTimeout(() => {
+                displayValue.style.fontWeight = "normal";
+            }, 100);
+        });
+
+        // Task 7: Form Validation
+        const userForm = document.getElementById("userForm");
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const successMessage = document.getElementById("successMessage");
+        
+        // Real-time validation
+        nameInput.addEventListener("blur", validateName);
+        emailInput.addEventListener("blur", validateEmail);
+        passwordInput.addEventListener("blur", validatePassword);
+        
+        function validateName() {
+            const nameError = document.getElementById("nameError");
+            if (nameInput.value.trim() === "") {
+                nameError.style.display = "block";
+                nameInput.style.borderColor = "#e74c3c";
+                return false;
+            } else {
+                nameError.style.display = "none";
+                nameInput.style.borderColor = "#2ecc71";
+                return true;
+            }
+        }
+        
+        function validateEmail() {
+            const emailError = document.getElementById("emailError");
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(emailInput.value)) {
+                emailError.style.display = "block";
+                emailInput.style.borderColor = "#e74c3c";
+                return false;
+            } else {
+                emailError.style.display = "none";
+                emailInput.style.borderColor = "#2ecc71";
+                return true;
+            }
+        }
+        
+        function validatePassword() {
+            const passwordError = document.getElementById("passwordError");
+            if (passwordInput.value.length < 6) {
+                passwordError.style.display = "block";
+                passwordInput.style.borderColor = "#e74c3c";
+                return false;
+            } else {
+                passwordError.style.display = "none";
+                passwordInput.style.borderColor = "#2ecc71";
+                return true;
+            }
+        }
+        
+        userForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+            
+            const isNameValid = validateName();
+            const isEmailValid = validateEmail();
+            const isPasswordValid = validatePassword();
+            
+            if (isNameValid && isEmailValid && isPasswordValid) {
+                successMessage.style.display = "block";
+                userForm.reset();
+                
+                // Reset borders
+                nameInput.style.borderColor = "#ddd";
+                emailInput.style.borderColor = "#ddd";
+                passwordInput.style.borderColor = "#ddd";
+                
+                // Hide success message after 3 seconds
+                setTimeout(() => {
+                    successMessage.style.display = "none";
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

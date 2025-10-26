@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tasks 2, 3 & 4</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #3498db;
+            margin-top: 30px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .demo-box {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+        #styleContainer {
+            width: 300px;
+            height: 150px;
+            border: 2px solid #3498db;
+            padding: 15px;
+            margin: 10px 0;
+            background-color: #ecf0f1;
+            transition: all 0.3s ease;
+        }
+        #itemList {
+            list-style-type: decimal;
+            padding-left: 20px;
+        }
+        #itemList li {
+            padding: 5px;
+            margin: 5px 0;
+            background: #e8f4fc;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JavaScript Tasks 2, 3 & 4</h1>
+        
+        <h2>Task 2: Changing Content</h2>
+        <div class="demo-box">
+            <p id="changeableParagraph">This is the original paragraph text. Click the button to change me!</p>
+            <button onclick="changeParagraph()">Change Paragraph Text</button>
+        </div>
+
+        <h2>Task 3: Changing Styles</h2>
+        <div class="demo-box">
+            <div id="styleContainer">
+                This is a style container. Use the buttons below to change my appearance!
+            </div>
+            <button onclick="changeBackground()">Change Background Color</button>
+            <button onclick="changeFontSize()">Change Font Size</button>
+            <button onclick="changeBorder()">Change Border</button>
+            <button onclick="resetStyles()">Reset Styles</button>
+        </div>
+
+        <h2>Task 4: Creating & Removing Elements</h2>
+        <div class="demo-box">
+            <p>Current List:</p>
+            <ol id="itemList">
+                <li>Item 1</li>
+                <li>Item 2</li>
+            </ol>
+            <button onclick="addItem()">Add Item</button>
+            <button onclick="removeItem()">Remove Last Item</button>
+            <button onclick="clearList()">Clear All Items</button>
+        </div>
+
+        <div class="nav-buttons">
+            <button onclick="window.location.href='page1.html'">Previous: Tasks 0 & 1</button>
+            <button onclick="window.location.href='page3.html'">Next: Tasks 5, 6, 7</button>
+        </div>
+    </div>
+
+    <script>
+        // Task 2: Changing Content
+        function changeParagraph() {
+            const paragraph = document.getElementById("changeableParagraph");
+            const texts = [
+                "This is the first changed text!",
+                "Now the text has been updated again!",
+                "JavaScript makes content dynamic!",
+                "You can change content with a single click!",
+                "Back to the original text!"
+            ];
+            
+            // Get current text and find next one
+            const currentText = paragraph.textContent;
+            let nextIndex = texts.findIndex(text => text === currentText) + 1;
+            if (nextIndex >= texts.length) nextIndex = 0;
+            
+            paragraph.textContent = texts[nextIndex];
+        }
+
+        // Task 3: Changing Styles
+        function changeBackground() {
+            const container = document.getElementById("styleContainer");
+            const colors = ["#e74c3c", "#2ecc71", "#9b59b6", "#f1c40f", "#1abc9c"];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            container.style.backgroundColor = randomColor;
+        }
+        
+        function changeFontSize() {
+            const container = document.getElementById("styleContainer");
+            const sizes = ["16px", "20px", "24px", "28px", "32px"];
+            const randomSize = sizes[Math.floor(Math.random() * sizes.length)];
+            container.style.fontSize = randomSize;
+        }
+        
+        function changeBorder() {
+            const container = document.getElementById("styleContainer");
+            const borders = [
+                "2px solid #e74c3c",
+                "4px dashed #3498db", 
+                "3px dotted #2ecc71",
+                "5px double #9b59b6",
+                "2px solid #3498db"
+            ];
+            const randomBorder = borders[Math.floor(Math.random() * borders.length)];
+            container.style.border = randomBorder;
+        }
+        
+        function resetStyles() {
+            const container = document.getElementById("styleContainer");
+            container.style.backgroundColor = "#ecf0f1";
+            container.style.fontSize = "16px";
+            container.style.border = "2px solid #3498db";
+        }
+
+        // Task 4: Creating & Removing Elements
+        let itemCount = 2;
+        
+        function addItem() {
+            itemCount++;
+            const newItem = document.createElement("li");
+            newItem.textContent = `Item ${itemCount}`;
+            document.getElementById("itemList").appendChild(newItem);
+        }
+        
+        function removeItem() {
+            const list = document.getElementById("itemList");
+            if (list.children.length > 0) {
+                list.removeChild(list.lastElementChild);
+                itemCount--;
+            } else {
+                alert("No items to remove!");
+            }
+        }
+        
+        function clearList() {
+            const list = document.getElementById("itemList");
+            list.innerHTML = "";
+            itemCount = 0;
+        }
+    </script>
+</body>
+</html>
